@@ -1,0 +1,44 @@
+{
+  "size": [
+    1920,
+    1080
+  ],
+  "samples": 128,
+  "threshold": 0.015,
+  "seed": 17,
+  "denoise": true,
+  "exr": true,
+  "transform": "AgX",
+  "shots": [
+    {
+      "name": "Hero",
+      "frame": 1,
+      "camera": "Cam 1 - Front"
+    },
+    {
+      "name": "Rear",
+      "frame": 2,
+      "camera": "Cam 2 - Rear"
+    },
+    {
+      "name": "Side",
+      "frame": 3,
+      "camera": "Cam 3 - Side"
+    },
+    {
+      "name": "Dashboard",
+      "frame": 4,
+      "camera": "Cam 4 - Dashboard"
+    },
+    {
+      "name": "Seats",
+      "frame": 5,
+      "camera": "Cam 5 - Seats"
+    },
+    {
+      "name": "Driver",
+      "frame": 6,
+      "camera": "Cam 6 - Driver"
+    }
+  ]
+}

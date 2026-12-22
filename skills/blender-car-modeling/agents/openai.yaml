@@ -1,0 +1,4 @@
+interface:
+  display_name: Blender Car Modeling
+  short_description: ساخت خودرو از عکس تا متریال PBR و رندر نهایی
+  default_prompt: با $blender-car-modeling خودرو را از روی عکس و صحنهٔ خالی بساز، بدنه و کابین را با متریال PBR و نقشه‌های مناسب تکمیل کن و پس از کنترل کیفیت رندر نهایی بگیر.

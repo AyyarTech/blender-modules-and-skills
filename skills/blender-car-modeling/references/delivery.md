@@ -1,0 +1,33 @@
+# Bake, render, inspect and deliver
+
+## Portable material maps
+
+Work on an export copy. Keep live nodes, modifiers, packed sources and construction cameras in the master. Run from the skill directory with the correct project paths. Create settings yourself. Each destination directory must be new.
+
+```powershell
+$work = 'D:/vehicle-job'
+blender -b --factory-startup "$work/export.blend" --python-exit-code 1 -P scripts/bake_surface.py -- "$work/bake.json" "$work/maps/SeatL"
+```
+
+```json
+{"target":"Seat.L","uv":"Atlas","size":2048,"margin":16,"samples":32,"passes":["BASE_COLOR","ROUGHNESS","METALLIC","NORMAL","AO"]}
+```
+
+- The helper bakes one visible static object per process on a single 0–1 atlas with pre-existing non-overlapping UVs. Explicitly bind source UV maps before changing the active render UV. Check overlap, zero-area UVs, seams and padding yourself. Isolate irrelevant geometry for AO. Do not hide intended neighboring occluders. Atlas bounds alone do not certify coverage.
+- For a directly connected Principled shader, BASE_COLOR, METALLIC and ROUGHNESS use temporary emission routing. This preserves scalar values and unlit metal color. OPACITY captures Alpha. EMISSION stores the linear Emission Color in EXR. Record strength separately or multiply the strength into the color in a temporary export graph and set strength to one. HEIGHT is optional and requires a scalar Displacement node on all target slots. It returns the height input. Deliver midlevel and scale separately. NORMAL uses tangent +Y and AO uses Cycles. Base color is PNG and numerical maps are EXR. Verify constant swatches and a few sampled texels after reload. Keep a linear numerical master before converting to the target format. Never apply a display transform to normal, height, metallic or roughness maps.
+- For high-to-low projection create a separate triangulated delivery mesh, split UVs on hard boundaries, match cage vertex order, isolate paired parts, select high detail first and low target last. Use Selected to Active with a tested cage in a separate bake setup. Start with the smallest cage that clears the high part without hitting adjacent surfaces. Inspect recesses, UV borders and gradients using the intended tangent basis. The helper above does not perform high-to-low projection or arbitrary shader decomposition.
+- Before every FBX normal bake, triangulate the export copy and freeze its shading normals. Preserve identical triangles and tangent basis through export. Make the baked atlas the first UV channel (UV0) on the exported copy, preserving original UV names for baking. For neutral interchange rebuild an export material with explicit UV image inputs. Pack ORM only for a consumer that expects that order. Export FBX with the car root, mesh hierarchy, pivots, visible material textures and appropriate units. Exclude ground, cameras, lights and guides. Supply a texture folder even if embedding. FBX cannot carry the full Blender procedural network, material displacement or coat response. For silhouette-critical details retain geometry on the export copy. Import into a clean scene and inspect orientation, scale, wheel contact, logos, glass, normals, cabin artwork and missing images.
+
+## Studio and final frames
+
+1. Review [cabin and lighting](cabin-pbr.md). Lock a reference camera per photo. Keep beauty cameras separate. For a neutral studio, position the car on a curved sweep, add a large warm rectangular key, a cooler overhead strip across the far shoulder and controlled fill on the grille. Tune bright bands with emitter size and angle. Use flags where a reflection hides panel curvature. Check that tire shadows touch the floor. Avoid hiding model errors with crushed blacks, heavy depth of field or fog.
+2. Establish aspect and framing before choosing lens. Start around 50–85 mm on a 36 mm sensor for a three-quarter hero. Move the camera until the entire vehicle fits with a safe margin. Add rear, side, reference orthographic views, seated driver, full dashboard and seat-facing cameras according to scope. Set clipping inside the nearest visible cabin surface. On marker-driven scenes set the intended frame before lighting. Check that no car parts are parented to studio equipment.
+3. Test 480–720 px frames and full-resolution crops of the worst glossy, textile, glass and gauge areas. In Cycles start with AgX, a neutral look and matched exposure per comparison. Inspect noisy shadows, fireflies, glass paths and specular aliasing. Increase samples or improve light placement where needed. Denoising can erase tread, stitching and small letters. Compare representative crops with it disabled. Choose render settings from observed convergence and hardware. Avoid promising fixed render times.
+4. Reopen the saved scene. Copy [the shot manifest](../assets/shots.json) into the project and replace frame numbers and camera names with the actual scene. Use frame alone only with exactly one camera marker at that frame, or camera plus frame for explicit selection. Use distinct shot IDs. For checks against photos preserve original aspect, pixel aspect, alignment and crop. Set size and transparent per shot as required. This helper renders existing lights, cameras and geometry. It does not create them.
+
+```powershell
+blender -b --factory-startup "$work/master.blend" --python-exit-code 1 -P scripts/studio_render.py -- "$work/shots.json" "$work/renders-v01"
+```
+
+5. The helper writes 16-bit display PNGs and optionally half-float scene-linear combined EXRs. It records actual camera, lens, exposure, time and PNG hash in renders.json. It disables compositor and sequencer for clean renders. For a graded master, first inspect the compositor, file outputs and nested groups in a working copy. Use the current Blender version's supported node tree. Preserve the clean image. Composite in linear space, account for premultiplied alpha and apply the display view only once. Render multilayer EXR separately for Cryptomatte, light groups or depth. Grade subtly. Verify the final active output, frame bounds and saved file. Never overwrite the clean render.
+6. Open every final view. Confirm that images are distinct where expected, glass remains readable, mirrors and lettering are oriented correctly, decals follow the panels, floor contacts are plausible and cabin shots show the requested details. Validate packed resources after reopening and rerender one shot if dependencies changed. Re-run [review gates](review.md). Deliver only requested exports plus necessary sources, renders, assumptions and known issues. Distinguish artistic instrument graphics from observed data.
