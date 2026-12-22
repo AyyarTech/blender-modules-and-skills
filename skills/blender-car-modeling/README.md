@@ -17,9 +17,9 @@ The skill also covers explicitly requested vehicle mesh repair and OBJ compariso
 
 ![Vehicle cabin render](assets/renders/Cabin.png)
 
-### Interior reference
+### Interior
 
-![Honda Civic Mk5 interior reference render](assets/renders/honda-civic-mk5-interior.png)
+![3D vehicle interior render](assets/renders/honda-civic-mk5-interior.png)
 
 ## Installation
 
