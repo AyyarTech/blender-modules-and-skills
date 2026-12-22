@@ -11,8 +11,6 @@ The skill also covers explicitly requested vehicle mesh repair and OBJ compariso
 
 ### Blueprint input and results
 
-این بلوپرینت رو دادم و خروجی شد این رندرها:
-
 ![Honda Civic Mk5 blueprint](assets/renders/bluprint.jpg)
 
 ### Exterior hero
