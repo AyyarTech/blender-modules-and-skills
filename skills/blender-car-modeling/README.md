@@ -23,7 +23,7 @@ The skill also covers explicitly requested vehicle mesh repair and OBJ compariso
 
 ## Installation
 
-Copy the `blender-car-modeling` folder into your Codex skills directory. The folder name is the skill name and must match the name in `SKILL.md` frontmatter.
+For agents that discover skills from `.agent`, copy the `blender-car-modeling` folder into your project's `.agent/skills/` directory. This layout can be used with agents such as ZCode, Qoder, Codex, Claude, and other compatible agents. Keep the folder name `blender-car-modeling`; it must match the name in the `SKILL.md` frontmatter. If your agent uses a different skill discovery path, use that agent's configured skills directory.
 
 ## Contents
 
