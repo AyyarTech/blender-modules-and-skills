@@ -9,6 +9,12 @@ The skill also covers explicitly requested vehicle mesh repair and OBJ compariso
 
 ## Included showcase renders
 
+### Blueprint input and results
+
+این بلوپرینت رو دادم و خروجی شد این رندرها:
+
+![Honda Civic Mk5 blueprint](assets/renders/bluprint.jpg)
+
 ### Exterior hero
 
 ![Vehicle exterior hero render](assets/renders/Hero.png)
@@ -31,7 +37,7 @@ For agents that discover skills from `.agent`, copy the `blender-car-modeling` f
 - `references/` — modeling, photo matching, materials, tools, review, and delivery guidance
 - `scripts/` — Blender Python helpers for modeling, comparison, baking, audits, and rendering
 - `assets/shots.json` — example shot manifest for the studio render helper
-- `assets/renders/` — two Honda Civic Mk5 showcase renders
+- `assets/renders/` — Honda Civic Mk5 blueprint and showcase renders
 
 ## Requirements
 
